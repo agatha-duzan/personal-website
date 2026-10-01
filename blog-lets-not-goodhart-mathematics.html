@@ -1,0 +1,364 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Let’s not Goodhart mathematics | Agatha Duzan</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="As AI gets better at proving theorems, theorem counts may become a weaker proxy for mathematical progress, abstraction, and understanding." />
+	<meta name="keywords" content="Agatha Duzan blog, mathematics, AI, Goodhart&#x27;s law, theorem proving, abstraction, mathematical progress" />
+	<meta name="author" content="Agatha Duzan" />
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="57x57" href="favicons/apple-icon-57x57.png">
+	<link rel="apple-touch-icon" sizes="60x60" href="favicons/apple-icon-60x60.png">
+	<link rel="apple-touch-icon" sizes="72x72" href="favicons/apple-icon-72x72.png">
+	<link rel="apple-touch-icon" sizes="76x76" href="favicons/apple-icon-76x76.png">
+	<link rel="apple-touch-icon" sizes="114x114" href="favicons/apple-icon-114x114.png">
+	<link rel="apple-touch-icon" sizes="120x120" href="favicons/apple-icon-120x120.png">
+	<link rel="apple-touch-icon" sizes="144x144" href="favicons/apple-icon-144x144.png">
+	<link rel="apple-touch-icon" sizes="152x152" href="favicons/apple-icon-152x152.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-icon-180x180.png">
+	<link rel="icon" type="image/png" sizes="192x192" href="favicons/android-icon-192x192.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="96x96" href="favicons/favicon-96x96.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png">
+	<link rel="manifest" href="favicons/manifest.json">
+	<meta name="msapplication-TileColor" content="#ffffff">
+	<meta name="msapplication-TileImage" href="favicons/ms-icon-144x144.png">
+	<meta name="theme-color" content="#ffffff">
+	<link rel="shortcut icon" href="favicons/favicon.ico">
+
+	<!-- Facebook and Twitter integration -->
+	<meta property="og:type" content="article"/>
+	<meta property="og:title" content="Let’s not Goodhart mathematics"/>
+	<meta property="og:description" content="As AI gets better at proving theorems, theorem counts may become a weaker proxy for mathematical progress, abstraction, and understanding."/>
+	<meta property="og:image" content="https://agathaduzan.com/images/elliptic_addition.png"/>
+	<meta property="og:url" content="https://agathaduzan.com/blog-lets-not-goodhart-mathematics.html"/>
+	<meta property="og:site_name" content="Agatha Duzan"/>
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Let’s not Goodhart mathematics" />
+	<meta name="twitter:description" content="As AI gets better at proving theorems, theorem counts may become a weaker proxy for mathematical progress, abstraction, and understanding." />
+	<meta name="twitter:image" content="https://agathaduzan.com/images/elliptic_addition.png" />
+	<link rel="canonical" href="https://agathaduzan.com/blog-lets-not-goodhart-mathematics.html" />
+
+	<!-- Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+
+	<!-- Animate.css -->
+	<link rel="stylesheet" href="css/animate.css">
+	<!-- Icomoon Icon Fonts-->
+	<link rel="stylesheet" href="css/icomoon.css">
+	<!-- Bootstrap  -->
+	<link rel="stylesheet" href="css/bootstrap.css">
+	<!-- Flexslider  -->
+	<link rel="stylesheet" href="css/flexslider.css">
+
+	<!-- Theme style  -->
+	<link rel="stylesheet" href="css/style.css">
+
+	<!-- Mobile navigation fix -->
+	<style>
+		@media (max-width: 1024px) {
+			#fh5co-portfolio,
+			#fh5co-blog,
+			#fh5co-contact,
+			#fh5co-started,
+			.fh5co-content-section {
+				padding-top: 120px !important;
+			}
+			h2.cool-font {
+				font-size: 5.6rem !important;
+			}
+		}
+
+		@media (min-width: 768px) {
+			.fh5co-nav-toggle {
+				display: none !important;
+			}
+			.fh5co-nav .menu-1 {
+				display: block !important;
+			}
+		}
+
+		/* Logo hover effect */
+		#fh5co-logo img {
+			content: url('images/logo_agatha.jpg');
+			transition: filter 1s ease;
+		}
+		#fh5co-logo img:hover {
+			content: url('images/logo_agatha_pink.jpg');
+		}
+
+		/* Post layout */
+		/* Title and headings inherit the site font and regular weight
+		   from css/style.css h1-h6; size matches .fh5co-heading h2 (40px) */
+		.blog-post .post-title {
+			font-size: 40px;
+			line-height: 1.3;
+			margin-top: 20px;
+			margin-bottom: 10px;
+		}
+		@media (max-width: 768px) {
+			.blog-post .post-title {
+				font-size: 30px;
+			}
+		}
+		.blog-post .post-meta {
+			display: block;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			font-size: 16px;
+			color: #b3b3b3;
+			margin-bottom: 20px;
+		}
+		.blog-post .post-hero {
+			width: 100%;
+			border-radius: 8px;
+			margin: 20px 0 40px;
+		}
+		.blog-post .back-link a:hover {
+			color: #ff0080e6 !important;
+			transition: all 0.3s ease;
+		}
+
+		/* Post body typography */
+		.blog-post .post-body {
+			font-size: 18px;
+			line-height: 1.8;
+		}
+		.blog-post .post-body p {
+			margin-bottom: 1.5em;
+		}
+		/* Links: same orange, pink on hover, as the rest of the site */
+		.blog-post .post-body a,
+		.blog-post .post-body a:visited {
+			color: #ff9900;
+			text-decoration: underline;
+			transition: color 0.3s ease;
+		}
+		.blog-post .post-body a:hover,
+		.blog-post .post-body a:focus,
+		.blog-post .post-body a:visited:hover {
+			color: #ff0080;
+			text-decoration: underline;
+		}
+		.blog-post .post-body h2,
+		.blog-post .post-body h3,
+		.blog-post .post-body h4 {
+			margin-top: 1.8em;
+			margin-bottom: 0.6em;
+		}
+		.blog-post .post-body h2 { font-size: 28px; }
+		.blog-post .post-body h3 { font-size: 24px; }
+		.blog-post .post-body h4 { font-size: 20px; }
+		.blog-post .post-body ul,
+		.blog-post .post-body ol {
+			margin-bottom: 1.5em;
+			padding-left: 1.4em;
+		}
+		.blog-post .post-body li {
+			margin-bottom: 0.5em;
+		}
+		.blog-post .post-body blockquote {
+			border-left: 3px solid #ff0080e6;
+			padding: 0.2em 0 0.2em 1.2em;
+			margin: 2em 0;
+			font-style: italic;
+			color: #666;
+		}
+		.blog-post .post-body blockquote p:last-child {
+			margin-bottom: 0;
+		}
+		.blog-post .post-body img {
+			max-width: 100%;
+			height: auto;
+			border-radius: 8px;
+		}
+		.blog-post .post-body figure {
+			margin: 2.5em 0;
+			text-align: center;
+		}
+		.blog-post .post-body figure img {
+			max-width: 70%;
+		}
+		@media (max-width: 768px) {
+			.blog-post .post-body figure img {
+				max-width: 100%;
+			}
+		}
+		.blog-post .post-body figcaption {
+			font-size: 15px;
+			color: #999;
+			margin-top: 0.8em;
+			font-style: italic;
+		}
+		.blog-post .post-body pre,
+		.blog-post .post-body code {
+			background: #f7f7f7;
+			border-radius: 4px;
+		}
+		.blog-post .post-body code {
+			padding: 2px 5px;
+			font-size: 15px;
+		}
+		.blog-post .post-body pre {
+			padding: 1em 1.2em;
+			overflow-x: auto;
+		}
+		.blog-post .post-body pre code {
+			padding: 0;
+			background: none;
+		}
+		.blog-post .post-body hr {
+			border: none;
+			border-top: 1px solid #e6e6e6;
+			margin: 3em 0;
+		}
+		/* Typographic scene break (a line of *** in the markdown) */
+		.blog-post .post-body .scene-break {
+			text-align: center;
+			letter-spacing: 0.8em;
+			color: #b3b3b3;
+			margin: 2.5em 0;
+		}
+		.blog-post .post-footer {
+			margin-top: 4em;
+			padding-top: 2em;
+			border-top: 1px solid #e6e6e6;
+		}
+		.blog-post .post-footer a:hover {
+			color: #ff0080e6 !important;
+			transition: all 0.3s ease;
+		}
+	</style>
+	<!-- Modernizr JS -->
+	<script src="js/modernizr-2.6.2.min.js"></script>
+	<!--[if lt IE 9]>
+	<script src="js/respond.min.js"></script>
+	<![endif]-->
+
+	</head>
+	<body>
+
+	<div class="fh5co-loader"></div>
+
+	<div id="page">
+		<nav class="fh5co-nav" role="navigation">
+			<div class="top-menu">
+				<div class="container">
+					<div class="row">
+						<div class="col-xs-2">
+							<div id="fh5co-logo"><a href="index.html"><img src="images/logo_agatha.jpg" alt="Agatha Duzan"></a></div>
+						</div>
+						<div class="col-xs-10 text-right menu-1">
+							<ul>
+								<li><a href="index.html">Home</a></li>
+								<li><a href="projects.html">Projects</a></li>
+								<li><a href="activity.html">Activity</a></li>
+								<li><a href="gallery.html">Gallery</a></li>
+								<li class="active"><a href="blog.html">Blog</a></li>
+								<li><a href="contact.html">Contact</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</nav>
+
+	<div id="fh5co-blog">
+		<div class="container">
+			<div class="row animate-box">
+				<div class="col-md-8 col-md-offset-2 blog-post">
+
+					<div class="back-link">
+						<a href="blog.html"><i class="icon-arrow-left22"></i> Back to Blog</a>
+					</div>
+
+					<h2 class="post-title">Let’s not Goodhart mathematics</h2>
+					<span class="post-meta">01.10.2026</span>
+
+					<div class="post-body">
+						<p>TLDR: As AI systems get better at proving hard theorems, “number of important open problems solved” may become a worse proxy for mathematical progress. My concern is that proof production could become much cheaper than the harder-to-measure work of building abstractions, connecting ideas, and improving our conceptual map of mathematics. If we keep rewarding the easiest thing to count, we risk Goodharting the field.</p>
+						<hr>
+						<p>There is an interesting way to add points on an elliptic curve. In the usual picture, you draw a line through two points, find where it intersects the curve again, and reflect that third point across the horizontal axis. With the appropriate treatment of special cases, this defines addition. </p>
+						<figure><img alt="" src="images/elliptic_addition.png"></figure>
+						<p>But why should it be associative? Why should (A+B)+C=A+(B+C)?</p>
+						<p>One approach is to write down the coordinate formulas, substitute everything into everything else, and verify the resulting identities. It works. It is also, as Andrew Sutherland’s <a href="https://math.mit.edu/classes/18.783/2013/LectureNotes2.pdf" target="_blank" rel="noopener">lecture notes</a> put it, “a tedious task that does not yield much insight.”</p>
+						<p>Another approach is to connect the curve to an algebraic structure called a class group. Assign each point a distinct class, show that the geometric construction agrees with the class-group operation, and associativity follows. This is essentially the approach used in Lean’s mathlib, which maps the points into the ideal class group of the curve’s coordinate ring.</p>
+						<p>The important discovery is the correspondence: this geometric recipe is an instance of an algebraic operation we already understand. Rather than checking that two complicated expressions agree, we identify a structure that explains their agreement.</p>
+						<p>I think this distinction is a useful starting point for thinking about something that has been bothering me increasingly in AI and mathematics.</p>
+						<p class="scene-break">* * *</p>
+
+						<p>On September 8, OpenAI <a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">announced</a> a proposed solution to the Navier–Stokes Millennium Prize problem, accompanied by a writeup and a Lean formalization. Three days later, a group of Fields Medalists published an <a href="https://mathandai.org/" target="_blank" rel="noopener">open letter</a> arguing that the push to solve mathematical problems as benchmarks risks confusing problem-solving with conceptual understanding.</p>
+						<p>My friend Isabel’s response (<a href="https://isabeldahlgren.github.io/of-course-it-hurts/" target="_blank" rel="noopener"><em>Of course it hurts</em></a>) questions whether the mathematical community’s existing incentives actually reflect those stated values, and what should change as AI becomes more capable. Reading her post and the letter motivated me to try to make sense of an ick I’ve had for a while.</p>
+						<p>I spent three years studying mathematics full-time, later did research on AI for mathematics (autoformalization and automated theorem proving), and now do AI safety research. So this touches on several things I care about.</p>
+						<p>In short, what worries me is the possibility of getting much better at proving things while treating that, by default, as getting much better at mathematics.</p>
+						<h2><strong>Proof as a proxy</strong></h2>
+						<p>More than the accumulation of true statements, a large part of what I value in mathematics is finding a representation in which previously difficult or disconnected things start making sense together.</p>
+						<p>One way to think about this is <strong>compression</strong>. Instead of treating many arguments as separate objects, we find a common structure from which they follow.</p>
+						<p>Historically, solving a sufficiently difficult problem was often evidence that someone had developed new machinery, found a better abstraction, or established an unexpected connection. Proving the theorem was the visible achievement, part of its significance lay in the conceptual work needed to get there. In that sense, it was a useful proxy for something harder to measure.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+						<p>Grothendieck’s reconstruction of algebraic geometry is an example on a much larger scale. Building on earlier work and working with others, he developed schemes and cohomological machinery that reorganized the subject. Schemes, for example, allowed equations over different number systems to be studied within a common geometric framework. The contribution was not merely a collection of new results: it changed which problems could be seen as instances of the same underlying structure.</p>
+						<p>I find the software-refactoring analogy useful here. You can add functionality by handling each new case separately. Or you can reorganize the code around a shared abstraction, so that those cases no longer require independent implementations.</p>
+						<p>A refactor can be substantial progress even before it adds a new feature. Some mathematical advances look similar: their importance lies partly in reorganizing the problem space, not in closing one particular open statement.</p>
+						<h2><strong>What AI changes</strong></h2>
+						<p>I’m not claiming AI can’t become good at finding abstractions or doing the right refactoring. It could plausibly become much better at this than humans. But proof production could become dramatically cheaper without a corresponding increase in the conceptual work we get out of it.</p>
+						<p>Suppose a system can search through enough possible arguments to produce correct proofs of difficult statements, but leaves us with little reusable beyond those particular derivations. It has achieved something real: we know things we did not know before. What it has not necessarily done is give us a better way to understand the subject.</p>
+						<p>When AI allows us to close problems without finding much reusable structure, “this hard conjecture has been proved” becomes a weaker signal of the broader mathematical progress that used to often accompany it.</p>
+						<p>This should not be simplified to “human proof beautiful, machine proof ugly.” The distinction is between different kinds of mathematical contribution, regardless of who (or what) produces them.</p>
+						<h2><strong>When the proxy becomes the target</strong></h2>
+						<p>This matters because the field of AI has a recurring habit of benchmark-maxxing.</p>
+						<p>We choose a benchmark because it correlates with some broader capability we care about. Then we optimize aggressively against it. Number goes up. Eventually it becomes less clear how much of the improvement reflects the broader thing and how much reflects getting extremely good at the measurement itself. This is the basic Goodhart problem.</p>
+						<p>Open problems in mathematics are a very sexy benchmark. There’s a simple success condition: yesterday we did not have a proof, today we do. And solving a famous one carries enormous prestige.</p>
+						<p>The default trajectory is therefore easy to imagine: AI labs race to close increasingly prestigious open problems, because those wins are unambiguous and legible. Academia follows the attention. More compute, funding, and status flow toward producing the shiny last step: “X is now proved”.</p>
+						<p>Maybe the proof is a huge AI-generated Lean derivation with little new conceptual machinery behind it. That does not make it worthless. But it is much easier to reward “this famous conjecture is now proved” than to reward the slower, less legible work of building theories, finding abstractions, integrating results, or deciding which questions are worth asking in the first place.</p>
+						<p>The incentives in mathematics are already questionable here. AI could amplify them considerably: the part of mathematical work that is easiest to benchmark could also become the part we invest most heavily in.</p>
+						<p>The resulting failure mode is that we get much better at extending the set of things we can prove, without getting proportionally better at organizing, connecting, or understanding them.</p>
+						<p><strong>The frontier expands, but the map does not get much better.</strong></p>
+						<p>There is a human consequence too. If the field continues to reserve much of its highest prestige for being the person who closes the famous problem, while that is precisely the step AI becomes best at scaling, it is not difficult to imagine mathematicians feeling increasingly disempowered. The remaining work may be intellectually crucial while still being treated as secondary.</p>
+						<p class="scene-break">* * *</p>
+
+						<p>I do not claim to have a complete objective function for the field of mathematics. I also do not think we need one before recognizing that theorem solve-rate leaves a lot out.</p>
+						<p>Compression is just one example of something theorem counts fail to capture. Mathematical progress has many dimensions, and part of the challenge now is figuring out which signals we want to preserve as proof itself becomes cheaper. That will likely not reduce to another clean benchmark, but difficulty of measurement is not a good reason to let the easiest thing to measure become the objective.</p>
+						<p>We should absolutely build systems that can prove difficult theorems. As they get better, though, <strong>“how many previously open statements can they close?” should remain a capability we measure, not become our definition of progress in mathematics.</strong> </p>
+						<div class="footnote">
+						<hr>
+						<ol>
+						<li id="fn:1">
+						<p>This was never a perfect relationship. Brute-force and computer-assisted proofs can be enormously valuable, and a proof can arrive before a satisfying explanation. The argument is about a proxy becoming less informative, not about those proofs being worthless.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+						</li>
+						</ol>
+						</div>
+					</div>
+
+					<div class="post-footer">
+						<a href="blog.html"><i class="icon-arrow-left22"></i> Back to Blog</a>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="gototop js-top">
+		<a href="#" class="js-gotop"><i class="icon-arrow-up22"></i></a>
+	</div>
+
+	<!-- jQuery -->
+	<script src="js/jquery.min.js"></script>
+	<!-- jQuery Easing -->
+	<script src="js/jquery.easing.1.3.js"></script>
+	<!-- Bootstrap -->
+	<script src="js/bootstrap.min.js"></script>
+	<!-- Waypoints -->
+	<script src="js/jquery.waypoints.min.js"></script>
+	<!-- Flexslider -->
+	<script src="js/jquery.flexslider-min.js"></script>
+	<!-- Main -->
+	<script src="js/main.js"></script>
+
+	</body>
+</html>
