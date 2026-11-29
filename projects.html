@@ -237,6 +237,13 @@
 			#fh5co-portfolio .blog-text .stuff {
 				grid-column: 1 / -1;
 			}
+			/* Cards without an image: title spans the full width */
+			#fh5co-portfolio .no-image .blog-text h3 {
+				grid-column: 1 / -1;
+			}
+			#fh5co-portfolio .no-image .blog-text p {
+				margin-top: 8px;
+			}
 		}
 
 		/* Resume link styling */
@@ -354,7 +361,7 @@
 				</div>
 				<div class="col-md-10 col-md-offset-1">
 					<div class="fh5co-blog animate-box">
-						<div class="blog-bg" style="background-image: url(images/os_harm.jpg);"></div>
+						<div class="blog-bg" style="background-image: url(images/os_harm.png);"></div>
 						<div class="blog-text">
 							<h3>OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents</h3>
 							<p>
@@ -398,7 +405,7 @@
 				</div>
 				<div class="col-md-10 col-md-offset-1">
 					<div class="fh5co-blog animate-box">
-						<div class="blog-bg" style="background-image: url(images/stem_gpt.jpg);"></div>
+						<div class="blog-bg" style="background-image: url(images/stem_gpt.png);"></div>
 						<div class="blog-text">
 							<h3>STEM-GPT: Your Future AI Teaching Assistant?</h3>
 							<p>An open-source AI assistant for STEM questions, aligned with Direct Preference Optimization and Supervised Fine-Tuning.</p>
@@ -417,7 +424,7 @@
 				</div>
 				<div class="col-md-10 col-md-offset-1">
 					<div class="fh5co-blog animate-box">
-						<div class="blog-bg" style="background-image: url(images/unlearning.jpg);"></div>
+						<div class="blog-bg" style="background-image: url(images/unlearning.png);"></div>
 						<div class="blog-text">
 							<h3>Cheaper unlearning using sparse autoencoders</h3>
 							<p>
@@ -475,8 +482,7 @@
 					</div>
 				</div>
 				<div class="col-md-10 col-md-offset-1">
-					<div class="fh5co-blog animate-box">
-						<div class="blog-bg" style="background-image: url(images/climate_yt.jpg);"></div>
+					<div class="fh5co-blog no-image animate-box">
 						<div class="blog-text">
 							<h3>Climate change on Youtube</h3>
 							<p>
@@ -497,8 +503,7 @@
 					</div>
 				</div>
 				<div class="col-md-10 col-md-offset-1">
-					<div class="fh5co-blog animate-box">
-						<div class="blog-bg" style="background-image: url(images/latent_knowledge.jpg);"></div>
+					<div class="fh5co-blog no-image animate-box">
 						<div class="blog-text">
 							<h3>Extending Latent Knowledge Discovery in LLMs</h3>
 							<p>
