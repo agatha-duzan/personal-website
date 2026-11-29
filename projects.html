@@ -204,15 +204,38 @@
 		#fh5co-portfolio .stuff li i {
 			font-size: 12px;
 		}
+		/* Phones: square thumbnail beside the title, text full width below */
 		@media (max-width: 767px) {
 			#fh5co-portfolio .fh5co-blog {
-				flex-direction: column;
+				display: grid;
+				grid-template-columns: 84px 1fr;
+				column-gap: 16px;
+				align-items: center;
+				padding: 18px;
+			}
+			#fh5co-portfolio .blog-text {
+				display: contents;
 			}
 			#fh5co-portfolio .blog-bg {
-				flex: none;
-				width: 100%;
-				height: 200px;
+				grid-column: 1;
+				grid-row: 1;
+				width: 84px;
+				height: 84px;
 				margin: 0;
+			}
+			#fh5co-portfolio .blog-text h3 {
+				grid-column: 2;
+				grid-row: 1;
+				font-size: 18px;
+				margin: 0;
+			}
+			#fh5co-portfolio .blog-text p {
+				grid-column: 1 / -1;
+				margin: 14px 0 10px;
+				font-size: 15px;
+			}
+			#fh5co-portfolio .blog-text .stuff {
+				grid-column: 1 / -1;
 			}
 		}
 
