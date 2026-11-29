@@ -66,7 +66,7 @@
 	
 	<!-- 2) Lato Regular 400 & Bold 700 -->
 	<link
-	  href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
+	  href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap"
 	  rel="stylesheet"
 	/>
 	
@@ -90,12 +90,12 @@
 			#fh5co-contact,
 			#fh5co-started,
 			.fh5co-content-section {
-				padding-top: 120px !important; /* Navigation height + extra space */
+				padding-top: 90px !important; /* Navigation height + extra space */
 			}
 			
 			/* Reduce heading size on mobile by 30% */
 			h2.cool-font {
-				font-size: 5.6rem !important;
+				font-size: 4.5rem !important;
 			}
 		}
 		
@@ -121,7 +121,27 @@
 	#fh5co-logo img:hover {
 		content: url('images/logo_agatha_pink.jpg');
 	}
-	</style>	<!-- Modernizr JS -->
+
+	/* In-text links: blue-purple, pink on hover */
+	.resume-link, .resume-link:visited {
+		color: #321fea;
+		text-decoration: underline;
+		font-weight: bold;
+	}
+	.resume-link:hover, .resume-link:focus {
+		color: #ff0080;
+		text-decoration: underline;
+	}
+
+	/* Smaller contact icons */
+	#fh5co-contact .contact-icons .btn-social {
+		width: 40px;
+		height: 40px;
+		line-height: 40px;
+		font-size: 40px;
+	}
+	</style>
+	<!-- Modernizr JS -->
 	<script src="js/modernizr-2.6.2.min.js"></script>
 	<!-- FOR IE9 below -->
 	<!--[if lt IE 9]>
@@ -161,30 +181,28 @@
 		<div class="container">
 			<div class="row animate-box">
 				<div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
-					<h2 class="cool-font" style="font-size: 8rem;">
+					<h2 class="cool-font" style="font-size: 6.4rem;">
 						Contact
 					</h2>
-					<div style="text-align: center; max-width: 800px; margin: 0 auto; color: #000;">
-						<p style="color: #000; font-size: 1.2em;">If any of the following resonates, feel free to connect via email or LinkedIn</p>
-						
+					<div style="text-align: center; max-width: 640px; margin: 0 auto; color: #000;">
+						<p style="color: #000; font-size: 18px; line-height: 1.7;">
+							I'm the Program Lead for the Technical AI Safety course at <a href="https://bluedot.org" target="_blank" rel="noopener noreferrer" class="resume-link">BlueDot Impact</a>.
+							I believe the biggest bottleneck in AI safety is the number of people working on it full time, and my job is to help more people make that move.
+						</p>
+						<p style="color: #000; font-size: 18px; line-height: 1.7;">
+							<strong>If you're considering a transition into AI safety, I'd love to hear from you.</strong>
+							And if something here sparked a thought, whether it's a blog post, a project, or just an idea, feel free to reach out too.
+						</p>
+
 						<!-- Contact buttons -->
-						<div style="text-align: center; margin: 30px 0 60px 0;">
-							<a class="btn-social" href="mailto:agathaduzan@gmail.com" style="margin-right: 20px;">
+						<div class="contact-icons" style="text-align: center; margin: 24px 0 40px 0;">
+							<a class="btn-social" href="mailto:agathaduzan@gmail.com" style="margin-right: 14px;">
 								<i class="icon-mail"></i>
 							</a>
 							<a class="btn-social linkedin" href="https://www.linkedin.com/in/agathaduzan/" target="_blank" rel="noopener noreferrer">
 								<i class="icon-linkedin-with-circle"></i>
 							</a>
 						</div>
-						
-						<p style="margin-bottom: 18px; color: #000; text-align: left;">Here are some of the things I can help with or would love to hear from you about:</p>
-						<ul style="text-align: left; margin-bottom: 20px; color: #000;">
-							<li><strong style="color: #321FEA;">Opportunities & roles:</strong> Just graduated! Currently looking for a full time job in AI safety.</li>
-							<li><strong style="color: #321FEA;">Collaborations:</strong> I'm interested in both longer-term projects related to AI safety or governance, as well as shorter-term things like teaming up for a hackathon.</li>
-							<li><strong style="color: #321FEA;">Feedback:</strong> I can share insights on AI, AI safety, and deeptech startups (from my time as a VC, I'm pretty good at red-teaming startup pitches)</li>
-							<li><strong style="color: #321FEA;">Exchanging ideas:</strong> Always happy to discuss and brainstorm around the topics mentioned above, or just interesting ideas in general.</li>
-							<li><strong style="color: #321FEA;">Other:</strong> If you think there's something important I should look into, or a project that seems particularly aligned with my profile and interests (even if I haven't listed it here), I'd be happy to hear about it.</li>
-						</ul>
 					</div>
 				</div>
 			</div>

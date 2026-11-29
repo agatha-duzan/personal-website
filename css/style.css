@@ -11,7 +11,7 @@
 *
 * ======================================================= */
 body {
-  font-family: "Inconsolata", Arial, sans-serif;
+  font-family: "Lato", Arial, sans-serif;
   font-weight: 400;
   font-size: 18px;
   line-height: 1.7;
@@ -64,7 +64,7 @@ p {
 
 h1, h2, h3, h4, h5, h6, figure {
   color: #000;
-  font-family: "Inconsolata", Arial, sans-serif;
+  font-family: "Lato", Arial, sans-serif;
   font-weight: 400;
   margin: 0 0 20px 0;
 }
@@ -95,7 +95,7 @@ h1, h2, h3, h4, h5, h6, figure {
   box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* optional for a subtle shadow */
 }
 .fh5co-nav .top-menu {
-  padding: 28px 0;
+  padding: 12px 0;
 }
 .fh5co-nav #fh5co-logo {
   font-size: 32px;
@@ -103,14 +103,14 @@ h1, h2, h3, h4, h5, h6, figure {
   padding: 0;
   text-transform: uppercase;
   font-weight: 700;
-  font-family: "Inconsolata", Arial, sans-serif;
+  font-family: "Lato", Arial, sans-serif;
 }
 .fh5co-nav #fh5co-logo {
   position: relative;
-  height: 60px; /* keep original height for layout */
+  height: 44px;
 }
 .fh5co-nav #fh5co-logo img {
-  height: 90px;
+  height: 56px;
   width: auto;
   max-width: none;
   border-radius: 4px;
@@ -134,7 +134,7 @@ h1, h2, h3, h4, h5, h6, figure {
 }
 .fh5co-nav ul {
   padding: 0;
-  margin: 5px 0 0 0;
+  margin: 7px 0 0 0;
 }
 .fh5co-nav ul li {
   padding: 0;
@@ -334,8 +334,8 @@ h1, h2, h3, h4, h5, h6, figure {
 }
 #fh5co-header .display-tc h1,
 .fh5co-cover .display-tc h1 {
-  margin-bottom: 20px;
-  font-size: 54px;
+  margin-bottom: 16px;
+  font-size: 40px;
   line-height: 1.3;
   font-weight: 300;
 }
@@ -347,9 +347,9 @@ h1, h2, h3, h4, h5, h6, figure {
 }
 #fh5co-header .display-tc h2,
 .fh5co-cover .display-tc h2 {
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.5;
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 #fh5co-header .display-tc .btn,
 .fh5co-cover .display-tc .btn {
@@ -365,18 +365,6 @@ h1, h2, h3, h4, h5, h6, figure {
     margin: 0 auto;
   }
 }
-#fh5co-header .display-tc .btn.btn-learn,
-.fh5co-cover .display-tc .btn.btn-learn {
-  background: #ff9900;
-  border: none;
-  color: #000000 !important;
-}
-#fh5co-header .display-tc .btn.btn-learn:hover, #fh5co-header .display-tc .btn.btn-learn:focus,
-.fh5co-cover .display-tc .btn.btn-learn:hover,
-.fh5co-cover .display-tc .btn.btn-learn:focus {
-  background: rgba(254, 232, 86, 0.9) !important;
-  color: #000 !important;
-}
 #fh5co-header .display-tc .btn:hover, #fh5co-header .display-tc .btn:focus,
 .fh5co-cover .display-tc .btn:hover,
 .fh5co-cover .display-tc .btn:focus {
@@ -384,14 +372,14 @@ h1, h2, h3, h4, h5, h6, figure {
 }
 #fh5co-header .display-tc .btn.btn-demo,
 .fh5co-cover .display-tc .btn.btn-demo {
-  background: #ff9900;
+  background: #ff0080;
   border: none;
-  color: #000 !important;
+  color: #fff !important;
 }
 #fh5co-header .display-tc .btn.btn-demo:hover, #fh5co-header .display-tc .btn.btn-demo:focus,
 .fh5co-cover .display-tc .btn.btn-demo:hover,
 .fh5co-cover .display-tc .btn.btn-demo:focus {
-  background: #ff0080e6 !important;
+  background: #321fea !important;
   color: #fff !important;
 }
 #fh5co-header .display-tc .btn:hover,
@@ -400,6 +388,32 @@ h1, h2, h3, h4, h5, h6, figure {
   -webkit-box-shadow: 0px 14px 30px -15px rgba(0, 0, 0, 0.75) !important;
   -moz-box-shadow: 0px 14px 30px -15px rgba(0, 0, 0, 0.75) !important;
   box-shadow: 0px 14px 30px -15px rgba(0, 0, 0, 0.75) !important;
+}
+
+/* Hero: smaller About me button and social icons */
+#fh5co-header .display-tc .btn.btn-lg.btn-demo {
+  padding: 11px 26px !important;
+  font-size: 16px;
+}
+#fh5co-header .btn-social,
+#fh5co-header .btn-social.github {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  font-size: 44px;
+  margin: 0 6px;
+}
+#fh5co-header .btn-social.github svg {
+  width: 44px;
+  height: 44px;
+}
+/* Hero icons: blue at rest, pink on hover (opposite of the About me button) */
+#fh5co-header .btn-social {
+  color: #321fea;
+}
+#fh5co-header .btn-social:hover,
+#fh5co-header .btn-social:focus {
+  color: #ff0080;
 }
 
 /* Social Media Icons */
@@ -473,7 +487,6 @@ h1, h2, h3, h4, h5, h6, figure {
 }
 
 #fh5co-features {
-  background: #FEE856;
 }
 #fh5co-features .services-padding {
   padding: 7em 0;
@@ -659,7 +672,6 @@ h1, h2, h3, h4, h5, h6, figure {
 #fh5co-hero .flexslider .slider-text-bg .desc {
   margin-top: 9em;
   padding: 2em;
-  background: #FEE856;
   -webkit-box-shadow: 0px 21px 24px 0px rgba(0, 0, 0, 0.13);
   -moz-box-shadow: 0px 21px 24px 0px rgba(0, 0, 0, 0.13);
   box-shadow: 0px 21px 24px 0px rgba(0, 0, 0, 0.13);
@@ -1391,7 +1403,7 @@ input[type="text"] {
 .btn {
   margin-right: 4px;
   margin-bottom: 4px;
-  font-family: "Inconsolata", Arial, sans-serif;
+  font-family: "Lato", Arial, sans-serif;
   font-size: 16px;
   font-weight: 400;
   -webkit-border-radius: 30px;
@@ -1649,7 +1661,7 @@ h1 {
 @media screen and (max-width: 480px) {
   /* Make main title smaller on phones only */
   .cool-font.highlight-white {
-    font-size: 5rem !important;
+    font-size: 4.4rem !important;
     line-height: 1.1 !important;
   }
   
@@ -1670,14 +1682,14 @@ h1 {
     margin-left: 24px !important; /* Match button padding for alignment */
   }
   
-  /* Make "About me" button same height as social icons (60px) */
+  /* Make "About me" button same height as social icons (44px) */
   .btn.btn-primary.btn-lg.btn-demo {
     width: auto !important;
-    height: 60px !important;
-    padding: 0 24px !important;
+    height: 44px !important;
+    padding: 0 22px !important;
     font-size: 1.5rem !important;
     display: inline-block !important;
-    line-height: 60px !important;
+    line-height: 44px !important;
     vertical-align: middle !important;
   }
   
